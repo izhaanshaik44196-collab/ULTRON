@@ -261,7 +261,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             setHintTextColor(MUTED)
             setTextColor(TEXT)
             textSize = 15f
-            singleLine = true
+            setSingleLine(true)
             imeOptions = EditorInfo.IME_ACTION_SEND
             setPadding(dp(14), dp(12), dp(14), dp(12))
             background = rounded(0xFF171A1D.toInt(), 12)
@@ -1008,8 +1008,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             val count = 27
             val gap = width.toFloat() / (count + 1)
             for (index in 0 until count) {
-                val wave = kotlin.math.abs(kotlin.math.sin(index * 0.52 + phase * Math.PI * 2))
-                val height = dp(3) + wave * dp(if (listening) 21 else 10)
+                val wave = kotlin.math.abs(kotlin.math.sin(index * 0.52 + phase * Math.PI * 2)).toFloat()
+                val height = dp(3).toFloat() + wave * dp(if (listening) 21 else 10)
                 val x = gap * (index + 1)
                 canvas.drawLine(x, mid - height / 2, x, mid + height / 2, paint)
             }
